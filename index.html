@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102f32">
+<meta name="description" content="A fictional robotics expansion case by Milan Minott. Test the price of 90 workstations, protect paid training time and decide when to expand.">
+<title>From Pilot to Scale | A $9M Robotics Expansion Strategy · Milan Minott</title>
+<style>
+:root{--ink:#102f32;--green:#026256;--dust:#506664;--salmon:#ffab76;--pale:#e8f4ef;--line:#cbdad5;--snow:#f4f8f6;--amber:#914216;--peach:#fff0e3;--serif:Georgia,'Times New Roman',serif;--sans:'Segoe UI',Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;color:var(--ink);background:white;font:1rem/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:4px}
+button,input{font:inherit;color:inherit;cursor:pointer}
+button{background:none;border:0}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #c17018;outline-offset:4px}
+h1,h2,h3,p,ul,figure{margin:0}
+h1,h2,.num{font-family:var(--serif);font-weight:400;line-height:1.06;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(3.3rem,5.25vw,5.9rem)}
+h2{font-size:clamp(2.5rem,3.7vw,4.1rem);margin:12px 0 19px}
+h3{font-size:1.22rem;line-height:1.3;letter-spacing:-.025em}
+p{max-width:68ch}
+small,.micro{font-size:.875rem;line-height:1.5;color:var(--dust)}
+strong{font-weight:650}
+.frame{width:min(88%,1240px);margin:auto}
+.block{padding-block:clamp(56px,6.25vw,100px)}
+.tint{background:var(--snow)}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.145em;text-transform:uppercase;color:var(--green)}
+nav,.menu,.signature,.actions,.label,.key,.credits,.shifts,.summary{display:flex;align-items:center}
+nav,.credits,.label,.shifts,.summary{justify-content:space-between;gap:18px}
+nav{min-height:78px}
+.menu,.actions{gap:clamp(16px,2.6vw,42px);font-weight:600}
+.menu{font-size:.94rem}
+.menu a,.signature,.btn{text-decoration:none}
+.menu a:hover,.link:hover{text-decoration:underline;text-decoration-thickness:2px}
+.signature{gap:10px;font-size:1.26rem;letter-spacing:-.045em;font-weight:700}
+.mark{height:31px;width:38px;color:var(--green)}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:10px;padding:14px 23px;color:white;background:var(--green);font-size:1rem;line-height:1.35;border-radius:6px;font-weight:650;transition:background .15s}
+.btn:hover{background:#0e4843}
+.btn.bright{background:var(--salmon);color:var(--ink)}
+.btn.bright:hover{background:#ffc49c}
+.menu .btn{padding:10px 18px;font-size:.93rem;background:var(--ink)}
+.menu .btn:hover{text-decoration:none;background:var(--green)}
+.hero{background:var(--ink);color:white;display:grid;grid-template-columns:50% 50%;align-items:stretch}
+.intro{width:100%;max-width:710px;justify-self:end;padding:clamp(50px,5.1vw,92px) 5% clamp(50px,5.1vw,92px) max(12%,calc(100% - 620px))}
+.intro .eyebrow,.deep .eyebrow{color:var(--salmon)}
+.intro h1{margin:22px 0}
+.intro em{color:var(--salmon)}
+.intro p{font-size:clamp(1.08rem,1.26vw,1.32rem);line-height:1.56;color:#e1ece9;max-width:45ch}
+.intro .actions{margin-top:32px;flex-wrap:wrap;gap:19px 29px}
+.art{position:relative;overflow:hidden;min-height:100%}
+.art img{width:100%;height:100%;position:absolute;object-fit:cover;object-position:47% 47%;display:block}
+.strip{border-bottom:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:32px 0}
+.stat{padding-inline:clamp(12px,3vw,56px);border-left:1px solid var(--line)}
+.stat:first-child{padding-left:0;border:0}
+.stat:last-child{padding-right:0}
+.num{display:block;font-size:clamp(2rem,2.7vw,3.1rem);font-variant-numeric:lining-nums tabular-nums}
+.stat span:last-child{display:block;margin-top:6px;color:var(--dust);font-size:.94rem}
+.split{display:grid;grid-template-columns: .9fr 1.14fr;gap:clamp(40px,6vw,108px);align-items:start}
+.dek{font-size:1.12rem;color:#3a5353;line-height:1.65}
+.note{border-left:3px solid var(--salmon);padding-left:20px;margin-top:28px}
+.note strong{display:block;margin-bottom:4px}
+.board{padding:clamp(20px,2.5vw,40px);background:var(--snow);border-radius:12px}
+.group{display:flex;background:#e3ebe8;border-radius:8px;padding:4px;gap:4px}
+.group button{flex:1 1 auto;font-size:.94rem;padding:10px 12px;line-height:1.3;border-radius:5px;font-weight:600}
+.group [aria-pressed=true]{background:var(--green);color:white}
+.group [aria-pressed=false]:hover{background:white}
+.shifts{margin:23px 0 12px;font-weight:650}
+.shifts span{font-size:.95rem}
+.people{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(4px,.65vw,11px)}
+.person{height:auto;display:block;width:100%;max-height:46px;color:var(--green)}
+.person.open{color:#bf5d27}
+.person.pending{color:#b15b29}
+.key{gap:16px;flex-wrap:wrap;margin:17px 0 0}
+.key span{display:flex;gap:6px;align-items:center}
+.swatch{display:block;width:13px;height:13px;background:var(--green);border-radius:3px;flex-shrink:0}
+.swatch.orange{background:var(--salmon);border:1px solid #b75727}
+#planText{border-top:1px solid var(--line);margin-top:22px;padding-top:20px}
+#planText p{margin-top:8px}
+.caption{margin-top:14px}
+.schedule{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:16px}
+.schedule div{background:white;border:1px solid var(--line);padding:9px;border-radius:4px;font-size:.88rem}
+.schedule b{display:block}
+.savings{margin-top:clamp(45px,5vw,82px);display:grid;grid-template-columns:1.3fr 1fr;gap:7%;padding-top:40px;border-top:1px solid var(--line)}
+.timebar{display:flex;align-items:center;overflow:hidden;border-radius:5px;background:var(--salmon);margin:18px 0 12px;font-weight:650}
+.timebar span{padding:12px 14px}
+.timebar span:first-child{background:var(--green);color:white;width:60%}
+.times{text-align:left}
+.times b{font-weight:400;font-family:var(--serif);letter-spacing:-.035em;font-size:2.4rem;display:block;line-height:1.15;margin-bottom:10px}
+.label{font-weight:600}
+output{font-size:1.12rem;font-weight:700;color:var(--green)}
+input[type=range]{width:100%;accent-color:var(--green);margin:10px 0 0;height:24px}
+.ends{display:flex;justify-content:space-between;color:var(--dust);font-size:.875rem}
+.sim{display:grid;grid-template-columns:.82fr 1.45fr;gap:clamp(30px,5vw,78px);margin-top:38px}
+.settings{display:flex;flex-direction:column;gap:24px}
+.field .group{margin:10px 0}
+.sheet{background:white;border:1px solid var(--line);border-radius:10px;overflow:hidden;align-self:start}
+.sheetTop{padding:22px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+table{border-spacing:0;border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums}
+th,td{padding:16px 18px;border-top:1px solid var(--line)}
+th{font-size:.9rem;font-weight:600}
+th:first-child{text-align:left}
+thead th{color:var(--dust);background:var(--snow);padding-block:10px}
+td{font-size:1.04rem}
+tr.best{background:var(--pale);color:#00564c;font-weight:650}
+tr.best th{font-weight:700}
+.insight{padding:20px 26px 24px}
+.insight h3{margin-bottom:7px}
+.foot{font-size:.875rem;color:var(--dust);margin:12px 0 0}
+.link{font-size:.95rem;font-weight:600;text-decoration:underline;text-underline-offset:4px;padding:0;color:var(--green);align-self:flex-start}
+.pay{background:var(--ink);color:white;display:grid;grid-template-columns:1fr 1fr;gap:clamp(25px,5vw,76px);margin-top:44px;border-radius:10px;padding:clamp(24px,3.2vw,54px)}
+.pay output,.pay .num{color:var(--salmon)}
+.pay .label{margin-top:22px}
+.pay .ends,.deep small,.deep .micro{color:#c2d9d4}
+.pay input{accent-color:var(--salmon)}
+.pay .num{margin-bottom:9px}
+.pay .micro{margin-top:10px}
+details{border-bottom:1px solid var(--line);padding-block:22px}
+summary{cursor:pointer;color:var(--green);font-weight:650}
+details p{margin-top:12px;max-width:90ch}
+.phaseGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-block:36px 48px}
+.phase{border-top:4px solid var(--green);padding-top:16px}
+.phase:not(:first-child){border-top-color:#dea376}
+.phase h3{margin-block:10px}
+.phase p{color:#3c5655}
+.gate{display:grid;grid-template-columns:1fr 1.1fr;gap:36px;align-items:start}
+.checks{display:grid;gap:12px;margin-top:20px}
+.checks label{display:flex;gap:12px;cursor:pointer}
+input[type=checkbox]{margin:4px 0 0;width:20px;height:20px;flex-shrink:0;accent-color:var(--green)}
+.verdict{background:var(--peach);padding:26px 30px;border-radius:8px}
+.verdict .eyebrow{color:var(--amber)}
+.verdict.ok{background:var(--pale)}
+.verdict.ok .eyebrow{color:var(--green)}
+.verdict h3{margin:9px 0;font-size:1.4rem}
+.verdict ul{padding-left:20px}
+.verdict li+li{margin-top:6px}
+.verdict .link{margin-top:18px}
+footer{background:var(--ink);color:white}
+footer .frame{padding-block:54px 24px}
+footer .summary{gap:32px}
+footer h2{margin:5px 0 0}
+footer .actions{flex-wrap:wrap;gap:14px}
+.btn.outline{background:transparent;color:white;border:1px solid #94aaa6}
+.btn.outline:hover{background:#26454a}
+.credits{align-items:flex-start;margin-top:44px;border-top:1px solid #476265;padding-top:20px;color:#c2d9d4;font-size:.875rem}
+.credits a{flex-shrink:0}
+[hidden]{display:none!important}
+@media(min-width:1650px){.intro{max-width:760px;padding-left:80px}}
+@media(max-width:1100px){.intro{padding-right:7%}.split{gap:40px}.sim{gap:28px}.sheet th,.sheet td{padding:13px 12px}.phaseGrid{gap:20px}.summary{align-items:flex-start;flex-direction:column}.menu{gap:22px}.art img{object-position:37% 50%}}
+@media(max-width:920px){.hero{grid-template-columns:1fr}.intro{max-width:none;width:88%;justify-self:center;padding:50px 0}.intro h1{font-size:clamp(3rem,7.3vw,4.2rem)}.intro p{max-width:60ch}.art{min-height:0;aspect-ratio:2.25}.art img{object-position:50% 39%}.split,.sim,.gate{grid-template-columns:1fr}.split h2{max-width:20ch}.sim{gap:24px}.settings{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:24px}.stats .stat{padding:0 14px}.stats .stat:first-child{padding:0}.menu a:not(.btn){display:none}.phaseGrid{gap:20px}.savings{gap:30px}.pay{gap:30px}.timebar span{font-size:.94rem}.intro .actions{margin-top:24px}}
+@media(max-width:680px){.frame,.intro{width:89%}nav{min-height:65px}.menu .btn{padding:9px 12px}.signature{font-size:1.12rem;gap:7px}.mark{width:31px}.intro{padding:40px 0 38px}.intro h1{font-size:clamp(2.5rem,10.1vw,3.5rem);margin:16px 0}.intro .eyebrow{font-size:.75rem;letter-spacing:.1em}.intro .actions{gap:20px}.btn{padding:13px 16px}.intro .actions a{font-size:.94rem}.art{aspect-ratio:1.65}.stats{grid-template-columns:1fr 1fr;gap:22px 0;padding:25px 0}.stat span:last-child{font-size:.875rem}.stats .stat:nth-child(3){padding:0;border:0}.stats .stat:nth-child(even){padding:0 0 0 18px}.savings,.settings,.pay,.phaseGrid{grid-template-columns:1fr}.savings{gap:33px}.board{padding:18px 15px}.group button{font-size:.875rem;padding:10px 7px}.group{gap:2px}.shifts span{font-size:.87rem}.timebar span{font-size:.91rem;padding-inline:10px}.phaseGrid{gap:27px}.sheetTop,.insight{padding:18px 14px}.sheet th,.sheet td{font-size:.89rem;padding:13px 7px}.sheet td{white-space:nowrap}.sheet th:first-child{padding-left:10px}.sheet th:last-child,.sheet td:last-child{padding-right:10px}.pay{margin-top:32px}.savings{margin-top:40px}.credits{flex-direction:column}.note{margin-top:20px}.schedule{grid-template-columns:1fr 1fr}.verdict{padding:22px}.block{padding-block:48px}.split{gap:25px}}
+@media(max-width:375px){.sheet th,.sheet td{font-size:.82rem;padding:12px 4px}.intro .actions{gap:15px}.intro .actions a{font-size:.88rem}.intro .actions .btn{padding:12px}.schedule{grid-template-columns:1fr 1fr}.shifts span{font-size:.82rem}.label{gap:7px}.label output{font-size:1rem}}
+.intro em{display:inline-block}
+@media(min-width:921px){
+.hero{grid-template-columns:45% 55%}
+.intro{max-width:720px;padding:clamp(28px,3.05vw,58px) 6% clamp(28px,3.05vw,58px) max(13.33%,calc(100% - 555px));align-self:center}
+.intro h1{font-size:clamp(2.84rem,4.65vw,5rem);line-height:1.02;margin:16px 0;text-wrap:initial}
+.intro p{line-height:1.5;font-size:clamp(1rem,1.27vw,1.28rem)}
+.intro .actions{margin-top:23px;gap:15px 22px}
+.art{min-height:36.66vw}
+.art img{object-position:54% 48%}
+}
+@media(min-width:921px) and (max-width:1160px){
+.intro{padding:24px 5% 24px 11%}
+.intro h1{font-size:4.38vw;margin:12px 0}
+.intro .actions{margin-top:18px;font-size:.9rem;gap:13px}
+.intro .actions .btn{font-size:.9rem;padding:12px}
+.intro .eyebrow{font-size:.75rem;letter-spacing:.1em}
+}
+@media(max-width:920px){.art{aspect-ratio:3/2}.art img{object-position:50% 50%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{font-size:10pt}.hero,.pay,.deep,footer{background:white;color:var(--ink)}nav,.art,.actions,.credits a,.link,.group button[aria-pressed=false],input[type=range],.ends{display:none!important}.intro{width:100%;padding:12px 0}.intro p,.deep .micro,.deep small,.intro em,.pay .num{color:var(--ink)}.hero,.sim,.gate,.split,.settings,.pay{display:block}.frame{width:95%}.block,.stats,.board,.pay{padding-block:18px}.group [aria-pressed=true]{color:var(--ink)}h1{font-size:28pt}h2{font-size:21pt}.sheet,.board,.verdict,.pay,.phaseGrid,.phase{break-inside:avoid}.savings,.phaseGrid{margin-block:16px}.stats{display:flex;gap:10px}.stat{padding:0 15px}.menu,.btn{display:none}.timebar span:first-child{color:var(--ink)}}
+</style>
+</head>
+<body>
+<header id="top">
+<nav class="frame" aria-label="Case sections">
+<a class="signature" href="#top"><svg class="mark" aria-hidden="true" viewBox="0 0 40 32" fill="currentColor"><path d="M0 29V3h6l7 12L20 3h6L13 26 6 14v15z"/><path d="M19 29 33 3h6v26h-6V15l-7 14z" fill="#d97538"/></svg>Milan Minott</a>
+<div class="menu"><a href="#people">The team</a><a href="#pricing">Pricing</a><a href="#rollout">Rollout</a><a href="#files" class="btn">Case files</a></div>
+</nav>
+</header>
+<main>
+<section class="hero">
+<div class="intro">
+<div class="eyebrow">Robotics strategy &nbsp; / &nbsp; Fictional case</div>
+<h1>A $9M rollout<br>starts with <em>four people.</em></h1>
+<p>A manufacturer wants a discount on 90 robotic workstations. It has committed to ten. Four evening operators still need paid time to train. Should Dockpine Robotics expand?</p>
+<div class="actions"><a class="btn bright" href="#people">Plan the shift</a><a href="Founder-Memo.pdf" target="_blank" rel="noopener">Read the founder memo</a></div>
+</div>
+<figure class="art"><img width="1536" height="1024" src="cnc-robot.jpg" fetchpriority="high" alt="An orange industrial robotic arm handles a metal part at a CNC workstation."></figure>
+</section>
+<div class="strip">
+<div class="frame stats">
+<div class="stat"><span class="num">$1M</span><span>First order at list price</span></div>
+<div class="stat"><span class="num">9 plants</span><span>Proposed over 15 months</span></div>
+<div class="stat"><span class="num" id="totalTrained">16 of 20</span><span>Pilot operators trained</span></div>
+<div class="stat"><span class="num" id="needHours">32 hours</span><span>Paid training still needed</span></div>
+</div></div>
+<section id="people" class="frame block">
+<div class="split">
+<div>
+<div class="eyebrow">The first plant &nbsp; / &nbsp; Two shifts</div>
+<h2>Who covers the line while they learn?</h2>
+<p class="dek">The robots load and unload parts at CNC machines. Operators still check parts and respond when a machine stops. Everyone on days has trained. Four people on evenings are still waiting for coverage.</p>
+<div class="note"><strong>The shift lead’s plan</strong><p>Ask the four operators which evening works for them. Book one relief worker for four evenings so each operator gets a full eight hours of paid training during their regular shift.</p></div>
+<p class="caption micro">Try the three stages to see what changes before the next order.</p>
+</div>
+<div class="board">
+<div class="group" role="group" aria-label="Training scenario" id="training">
+<button type="button" data-value="0" aria-pressed="true">Today</button>
+<button type="button" data-value="1" aria-pressed="false">Coverage plan</button>
+<button type="button" data-value="2" aria-pressed="false">After sign-off</button>
+</div>
+<div class="shifts"><strong>Day shift</strong><span id="dcount">10 of 10 trained</span></div>
+<div id="day" class="people" aria-hidden="true"></div>
+<div class="shifts"><strong>Evening shift</strong><span id="ecount">6 of 10 trained</span></div>
+<div id="evening" class="people" aria-hidden="true"></div>
+<div class="key micro"><span><i class="swatch"></i><span id="readyKey">Trained</span></span><span id="waitKey"><i class="swatch orange"></i><span id="waiting">Needs coverage</span></span></div>
+<div id="planText" aria-live="polite"><h3 id="planTitle"></h3><p id="planBody"></p></div>
+<div id="rota" hidden><div class="schedule">
+<div><b>Monday</b>Operator 7</div><div><b>Tuesday</b>Operator 8</div><div><b>Wednesday</b>Operator 9</div><div><b>Thursday</b>Operator 10</div>
+</div><p class="micro caption">Illustrative roster. Check availability with each operator before booking relief.</p></div>
+</div>
+</div>
+<div class="savings">
+<div>
+<h3>Where the 30 hours go</h3>
+<div class="timebar" role="img" aria-label="Of 30 hours per station each week, 18 were agency hours avoided and 12 were kept for inspection and coaching"><span>18 hours saved</span><span>12 reassigned</span></div>
+<p>Each week, one station needed 18 fewer hours of agency work. The team used the remaining 12 hours for inspection and coaching. Only the agency hours count toward payback.</p>
+</div>
+<div class="times"><b>96 fewer hours of overtime</b><p>The plant averaged 60 overtime hours a week before the pilot and 36 during it. Over four weeks, that’s 96 hours back. We exclude overtime from payback because some hours may overlap with agency work.</p></div>
+</div>
+<div class="note"><strong>Ask both shifts what changed</strong><p style="max-width:95ch">Who can leave on time now? Who lost paid hours they counted on? Did inspection work pile up for someone else? The shift lead should speak with permanent and agency workers separately, bring their concerns to the weekly review and report back on what changed.</p></div>
+</section>
+<section id="pricing" class="tint"><div class="frame block">
+<div class="eyebrow">Commercial decision &nbsp; / &nbsp; Seller and buyer</div>
+<h2>What would you quote?</h2>
+<p class="dek">Dockpine has raised a $35M Series B and installed 95 systems for 14 customers. One buyer could nearly double that base. It wants 15% off every system, even if it stops after ten.</p>
+<div class="sim">
+<div class="settings">
+<div class="field">
+<div class="label">How many systems sell?</div>
+<div class="group" role="group" aria-label="Total systems sold" id="volume"><button type="button" data-value="10" aria-pressed="false">10</button><button type="button" data-value="40" aria-pressed="false">40</button><button type="button" data-value="90" aria-pressed="true">90</button></div>
+<p id="scope" class="micro"></p>
+</div>
+<div class="field">
+<label for="discount" class="label">Flat discount <output id="discValue" for="discount">15%</output></label>
+<input id="discount" type="range" min="0" max="20" step="1" value="15">
+<div class="ends"><span>0%</span><span>20%</span></div>
+<p class="micro caption">The buyer requested 15%. Dockpine needs a gross margin of at least 25% on each phase.</p>
+</div>
+<button class="link" type="button" id="resetPrice">Reset pricing</button>
+</div>
+<div class="sheet">
+<div class="sheetTop"><h3 id="dealHead">If all 90 sell</h3><span class="micro">USD · $65,000 direct cost per unit</span></div>
+<table aria-label="Comparative economics for selected order size"><thead><tr><th scope="col">Offer</th><th scope="col">Order value</th><th scope="col">Gross profit</th><th scope="col">Margin</th></tr></thead>
+<tbody id="offers"></tbody></table>
+<div class="insight" aria-live="polite"><h3 id="adv"></h3><p id="explain"></p><p id="floor" class="foot"></p></div>
+</div>
+</div>
+<div class="pay deep">
+<div><div class="eyebrow">The buyer’s test</div><h3 style="font-size:1.55rem;margin-top:8px">Can the first plant earn it back?</h3>
+<label class="label" for="agency">Agency hours avoided per station each week <output id="hours" for="agency">18</output></label>
+<input type="range" id="agency" min="0" max="30" value="18" step="1">
+<div class="ends"><span>0 hours</span><span>30 hours</span></div>
+<p class="micro">Try 17 hours. A small change in paid hours can change the decision. The pilot price stays at $100,000 under the phased offer.</p>
+</div>
+<div aria-live="polite">
+<span class="num" id="paytime"></span><h3 id="test"></h3><p id="annual" class="caption"></p><p class="micro" id="altpay"></p>
+</div></div>
+<details><summary>See the assumptions and calculations</summary>
+<p><strong>Seller.</strong> Each system lists for $100,000. The $65,000 direct cost includes installation and the trainer. Gross profit equals order value less direct costs. Gross margin divides that profit by order value. The first ten keep their original price. The next 30 get 5% off, and the final 50 get 10% off only when those orders are signed.</p>
+<p><strong>Buyer.</strong> Compare four baseline weeks with four pilot weeks at similar volume and product mix. Verify avoided agency hours against invoices. Each hour saves $45 for 50 working weeks. Subtract $6,000 a year for operations. One-time relief costs $560 per station for two operators at eight hours each and $35 per hour. Existing operators stay on regular pay.</p>
+<p><strong>Simple payback.</strong> Divide the station price plus relief by net annual savings and multiply by 12. This excludes financing, tax, depreciation and resale value. Keep reassigned hours, overtime and any unmeasured safety benefits out of cash savings. This model assumes no reduction in permanent headcount.</p>
+</details>
+</div></section>
+<section class="frame block" id="rollout">
+<div class="eyebrow">Implementation &nbsp; / &nbsp; 15-month proposal</div>
+<h2>Earn the next order, plant by plant.</h2>
+<p class="dek">Quote the first ten at list. Offer discounts on new orders as the buyer commits. Leave room in the schedule for both shifts to learn before promising another installation.</p>
+<div class="phaseGrid">
+<article class="phase"><div class="eyebrow">Months 1–3 · Firm</div><h3>10 systems at one plant</h3><p><b>$100,000 each</b> · 35.0% margin</p><p class="caption">The shift lead arranges paid training. An independent assessor checks each operator. Finance verifies the change in agency invoices.</p></article>
+<article class="phase"><div class="eyebrow">Months 4–8 · Optional</div><h3>30 more across three plants</h3><p><b>$95,000 each</b> · 31.6% margin</p><p class="caption">The deployment lead confirms a signed order and schedules local relief staff. Each plant repeats the four-week review with its own operators.</p></article>
+<article class="phase"><div class="eyebrow">Months 9–15 · Optional</div><h3>50 more across five plants</h3><p><b>$90,000 each</b> · 27.8% margin</p><p class="caption">The operations director checks service capacity for current customers. Pause the next plant if people, quality or delivery targets slip.</p></article>
+</div>
+<div class="gate">
+<div><h3>At the next weekly review</h3><p class="caption">Test a scenario. Use <a href="#people">After sign-off</a> above to simulate all 20 approvals. Then mark only the conditions you want to assume are verified.</p>
+<div class="checks">
+<label><input type="checkbox" id="crew">Both shifts reviewed workload and lost hours. The plant confirmed coverage, no new backlog and no missed service.</label>
+<label><input type="checkbox" id="invoices">Finance verified the selected agency hours against invoices.</label>
+<label><input type="checkbox" id="order">The buyer signed for 30 more systems and the deployment lead confirmed capacity.</label>
+</div></div>
+<div class="verdict" id="decision">
+<div class="eyebrow">Phased offer &nbsp; / &nbsp; Simulation</div>
+<div aria-live="polite"><h3 id="outcome"></h3><ul id="blockers"></ul></div>
+<button id="reset" class="link" type="button">Reset entire case</button>
+</div></div>
+</section>
+</main>
+<footer id="files" class="deep"><div class="frame">
+<div class="summary"><div><div class="eyebrow">Case files &nbsp; / &nbsp; Baseline scenario</div><h2>Take it to the founder.</h2></div>
+<div class="actions"><a class="btn bright" href="Founder-Memo.pdf" target="_blank" rel="noopener">Founder memo · PDF</a><a class="btn outline" href="Expansion-Model.xlsx" download>Financial model · XLSX</a></div></div>
+<div class="credits"><span>Milan Minott · Independent portfolio case developed with AI assistance.<br>Dockpine Robotics, the buyer, the workforce and all business results are fictional. The interactive scenario resets when you reload.</span><a href="#top">Back to top</a></div>
+</div></footer>
+<noscript>This interactive case needs JavaScript. The founder memo and financial model are available under Case files.</noscript>
+<script>
+'use strict';
+const get=id=>document.getElementById(id);
+const put=(id,value)=>{get(id).textContent=value};
+const money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+const million=n=>'$'+(n/1e6).toFixed(2)+'M';
+const pct=n=>(n*100).toFixed(1)+'%';
+const training=[
+  ['Four people are still waiting','The day shift is fully trained. Four of ten evening operators need relief before they can step away. That leaves 32 hours to cover.'],
+  ['32 paid hours covered for $1,120','Four evenings × eight hours × $35 for relief. This fits inside the pilot’s $5,600 relief budget. Trained headcount stays at 16 until the sessions take place.'],
+  ['20 of 20 signed off in this scenario','Assume the four sessions took place and an independent assessor signed off everyone on both shifts. Check the backlog and service records before the next installation.']
+];
+function commercial(q,d){
+  const cost=q*65000;
+  const list=q*100000;
+  const flat=q*(100000-d*1000);
+  const phased=100000*Math.min(10,q)+95000*Math.min(30,Math.max(q-10,0))+90000*Math.max(q-40,0);
+  const rows=[list,flat,phased].map(sales=>({sales,profit:sales-cost,margin:(sales-cost)/sales}));
+  return {rows,delta:phased-flat};
+}
+function buyer(h,d){
+  const savings=h*45*50-6000;
+  const months=price=>savings>0?12*(price+560)/savings:Infinity;
+  return {savings,proposed:months(100000),alternative:months(100000-d*1000)};
+}
+function issues(stage,payback,crew,invoices,order){
+  return [stage===0?'Arrange relief and complete all 20 sign-offs.':stage===1?'Finish training and obtain all 20 sign-offs.':'',
+    payback>36?'Revisit the buyer’s economics. Payback misses the 36-month target.':'',
+    !crew?'Check lost hours, workload, coverage and service with both shifts.':'',
+    !invoices?'Verify the reduction in agency bills.':'',
+    !order?'Confirm a signed order and available deployment capacity.':''].filter(Boolean);
+}
+let stage=0,volume=90;
+function activate(id,n){
+  get(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.value)===n)));
+}
+function drawPeople(n,planned){
+  return Array.from({length:10},(_,i)=>{
+    const waiting=i>=n;
+    const fill=waiting?(planned?'#ffbc8f':'#fff0e3'):'currentColor';
+    return '<svg class="person '+(waiting?(planned?'pending':'open'):'')+'" viewBox="0 0 32 43" fill="'+fill+'" stroke="currentColor" stroke-width="1.8"><circle cx="16" cy="8.8" r="6.5"/><path d="M3 37V28Q3 19 12 19H20Q29 19 29 28V37Q29 40 26 40H6Q3 40 3 37Z"/>'+
+      (waiting?(planned?'<path d="M16 23v7l4 2" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="30" r="8" fill="none"/>':'<path d="M11 30h10" stroke-linecap="round" stroke-width="2.6"/>'):'<path d="M10 29l4 4 8-8" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/>')+'</svg>';
+  }).join('');
+}
+function team(){
+  activate('training',stage);
+  put('totalTrained',stage===2?'20 of 20':'16 of 20');
+  put('needHours',stage===2?'0 hours':'32 hours');
+  get('day').innerHTML=drawPeople(10,false);
+  get('evening').innerHTML=drawPeople(stage===2?10:6,stage===1);
+  put('dcount',stage===2?'10 of 10 signed off':'10 of 10 trained');
+  put('ecount',stage===2?'10 of 10 signed off':'6 of 10 trained');
+  put('readyKey',stage===2?'Independently signed off':'Trained');
+  get('waitKey').hidden=stage===2;
+  put('waiting',stage===1?'Scheduled':'Needs coverage');
+  put('planTitle',training[stage][0]);put('planBody',training[stage][1]);
+  get('rota').hidden=stage!==1;
+}
+function prices(){
+  activate('volume',volume);
+  const d=Number(get('discount').value);
+  put('discValue',d+'%');
+  get('discount').setAttribute('aria-valuetext',d+' percent off list');
+  const {rows,delta}=commercial(volume,d);
+  const names=['List','Flat '+d+'%','Phased'];
+  put('scope',volume===10?'Only the first 10 are firm.':volume===40?'First 10 plus the optional 30.':'First 10 plus both optional orders.');
+  put('dealHead',volume===10?'First 10 systems':'If all '+volume+' sell');
+  get('offers').innerHTML=rows.map((r,i)=>'<tr class="'+(i===2?'best':'')+'"><th scope="row">'+names[i]+'</th><td>'+million(r.sales)+'</td><td>'+million(r.profit)+'</td><td>'+pct(r.margin)+'</td></tr>').join('');
+  put('adv',delta===0?'Equal gross profit at this volume':money(Math.abs(delta))+(delta>0?' more':' less')+' gross profit with phased pricing');
+  put('explain','The flat price of '+money(100000-1000*d)+' earns '+pct(rows[1].margin)+' gross margin. It '+(rows[1].margin>=.25?'meets':'falls below')+' the 25% minimum. '+(d===15?'That cuts gross profit per unit by 42.9% compared with list.':''));
+  put('floor','The phased offer keeps the first 10 at list, then discounts only the next 30 by 5% and the final 50 by 10%. '+(volume===90?'All 90 would be worth '+million(rows[2].sales)+'. Only the initial $1M at list is firm.':'Earlier prices stay fixed.'));
+}
+function pay(){
+  const h=Number(get('agency').value),d=Number(get('discount').value);
+  put('hours',String(h));get('agency').setAttribute('aria-valuetext',h+' hours per station per week');
+  const r=buyer(h,d);
+  put('paytime',r.savings>0?r.proposed.toFixed(1)+' months':'No payback');
+  put('test',r.proposed<=36?'Within the 36-month target':'Outside the 36-month target');
+  put('annual',money(Math.abs(r.savings))+(r.savings>=0?' net savings':' net cost')+' per station each year. '+(30-h)+' of the 30 hours remain for other work each week at this setting.');
+  put('altpay',r.savings>0?'With the flat '+d+'% discount, buyer payback would be '+r.alternative.toFixed(1)+' months.':'Agency savings do not cover annual operating costs, even at the discounted purchase price.');
+}
+function check(){
+  const b=issues(stage,buyer(Number(get('agency').value),0).proposed,get('crew').checked,get('invoices').checked,get('order').checked);
+  get('decision').classList.toggle('ok',!b.length);
+  put('outcome',b.length?'Hold the next 30 systems.':'Release the next 30 systems.');
+  get('blockers').innerHTML=(b.length?b:['At $95,000 each, this phase adds $2.85M in order value and $900,000 in gross profit.','Repeat the review at each of the three new plants. The final 50 remain optional.']).map(item=>'<li>'+item+'</li>').join('');
+}
+function render(){team();prices();pay();check()}
+function onChoice(id,fn){
+  get(id).querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>fn(Number(b.dataset.value))));
+}
+onChoice('training',v=>{stage=v;team();check()});
+onChoice('volume',v=>{volume=v;prices()});
+get('discount').oninput=()=>{prices();pay()};
+get('agency').oninput=()=>{pay();check()};
+['crew','invoices','order'].forEach(k=>get(k).onchange=check);
+get('resetPrice').onclick=()=>{get('discount').value=15;volume=90;prices();pay()};
+function reset(){
+  volume=90;stage=0;get('discount').value=15;get('agency').value=18;
+  ['crew','invoices','order'].forEach(k=>{get(k).checked=false});
+  render();
+}
+get('reset').onclick=reset;
+reset();
+</script>
+</body>
+</html>
