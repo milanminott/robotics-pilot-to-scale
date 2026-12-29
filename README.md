@@ -2,7 +2,7 @@
 
 **Milan Minott** · Strategy & Operations · Human-Computer Interaction
 
-[How to open the interactive case](#try-the-case) · [Founder memo](Founder-Memo.pdf) · [Financial model](Expansion-Model.xlsx)
+[**Open the interactive case**](https://milanminott.github.io/robotics-pilot-to-scale/) · [Founder memo](Founder-Memo.pdf) · [Financial model](Expansion-Model.xlsx)
 
 Dockpine Robotics has a chance to sell 90 machine-tending systems to one manufacturer. The buyer wants a volume discount on day one, but has committed to only ten systems. At the first plant, four evening operators are still waiting for time to train.
 
@@ -10,7 +10,7 @@ Dockpine Robotics has a chance to sell 90 machine-tending systems to one manufac
 
 <img src="cnc-robot.jpg" width="680" alt="An orange industrial robotic arm handles a metal part at a CNC workstation.">
 
-*Fictional portfolio simulation developed with AI assistance. The company, customer, workforce, pricing and outcomes are illustrative. The illustration was generated for this case.*
+*This is a fictional strategy case. The company, customer, workforce, pricing and outcomes are illustrative.*
 
 ## What the first plant tells us
 
@@ -59,3 +59,7 @@ Extract all five files to the same folder and double-click **index.html**. The d
 No installation, account or network connection is required. The interactive case resets on reload. The workbook is independent of the website and starts with the same assumptions. Change the yellow cells on **Inputs** to explore additional scenarios.
 
 The model uses simple payback and gross profit. It does not model taxes, financing, depreciation, working capital, resale value or customer-specific integration costs beyond the stated assumptions. The short pilot cannot establish lasting outcomes.
+
+## How AI was used
+
+ChatGPT helped develop the fictional scenario, financial model and interactive demo. The cover image was generated with AI. The $9 million figure represents the proposed expansion at list price in this scenario.
